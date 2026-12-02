@@ -39,10 +39,7 @@ export class AdopcionesController {
     @CurrentUser() user: JwtPayload,
     @Body() createAdopcionDto: CreateAdopcionDto,
   ) {
-    return this.adopcionesService.create(
-      createAdopcionDto.perroId,
-      createAdopcionDto,
-    );
+    return this.adopcionesService.create(user.id, createAdopcionDto);
   }
 
   @UseGuards(RolesGuard)

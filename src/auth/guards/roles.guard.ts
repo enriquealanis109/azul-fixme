@@ -24,7 +24,7 @@ export class RolesGuard implements CanActivate {
     const { user } = context.switchToHttp().getRequest();
     const hasRole = requiredRoles.includes(user?.role);
 
-    if (hasRole) {
+    if (!hasRole) {
       throw new ForbiddenException(
         'No tienes permisos para realizar esta acción',
       );

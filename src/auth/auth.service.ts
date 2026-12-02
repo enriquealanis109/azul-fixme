@@ -4,7 +4,7 @@ import {
   Inject,
   forwardRef,
 } from '@nestjs/common';
-import * as bcrypt from 'bcryptjs';
+import bcrypt from 'bcryptjs';
 import jwt from 'jsonwebtoken';
 import { UsersService } from '../users/users.service.js';
 import { CreateUserDto } from '../users/dto/create-user.dto.js';
@@ -26,7 +26,7 @@ export class AuthService {
     if (!user) {
       throw new UnauthorizedException('Credenciales Invalidas');
     }
-    const isMatch = await bcrypt.compare(user.password, loginDto.password);
+    const isMatch = await bcrypt.compare(loginDto.password, user.password);
     if (!isMatch) {
       throw new UnauthorizedException('Credenciales Invalidas');
     }
