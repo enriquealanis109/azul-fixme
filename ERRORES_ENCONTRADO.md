@@ -1,3 +1,5 @@
+| # | Archivo | Línea | Tipo | ¿Qué estaba mal? | ¿Cómo lo detectaste? | ¿Cómo lo solucionaste? |
+| --- | --- | --- | --- | --- | --- | --- |
 | 1 | `src/auth/auth.service.ts` | ~29 | Lógica | Los argumentos de `bcrypt.compare` estaban cruzados: comparaba `(hash, textoPlano)` en vez de `(textoPlano, hash)`, así el login siempre fallaba. | Al hacer login con credenciales correctas daba 401. | Cambié a `bcrypt.compare(loginDto.password, user.password)`. |
 | 2 | `src/auth/guards/jwt-auth.guard.ts` | ~30 | Lógica | El token se extraía separando el header por `,` en vez de por espacio, así nunca reconocía el `Bearer <token>`. | Con un token válido, los endpoints protegidos daban 401. | Cambié `split(',')` por `split(' ')`. |
 | 4 | `src/users/users.service.ts` | ~13 | Lógica | La condición para rechazar correos duplicados estaba invertida (`if (!existing)`): lanzaba "ya registrado" cuando el correo NO existía, impidiendo registrar usuarios nuevos. | Al registrar un correo nuevo daba 409 en vez de crear el usuario. | Cambié `if (!existing)` por `if (existing)`. |
